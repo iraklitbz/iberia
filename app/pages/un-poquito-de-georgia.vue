@@ -1,9 +1,6 @@
 <template>
   <main class="georgia-gallery" @click="closeVideo">
-    <div class="gallery-wash" aria-hidden="true" />
     <section class="gallery-content mx-auto max-w-[1600px] px-4 pb-14 pt-20 sm:px-7 lg:px-10 lg:pb-20 lg:pt-24">
-      <div class="gallery-intro-spacer" aria-hidden="true" />
-
       <section class="w-full" :aria-label="isSpanish ? 'Galería de vídeos' : 'ვიდეოების გალერეა'">
         <article
           v-for="video in filteredVideos"
@@ -88,17 +85,6 @@ const filteredVideos = computed(() => videos.value)
   position: relative;
   min-height: calc(100vh - 4rem);
   background-color: #e8e4d7;
-  background-image: url('https://res.cloudinary.com/dj6draudd/image/upload/v1797865605/Georgian_Mountain_Valley_Panorama_4b15e8dd8c.png');
-  background-position: center top;
-  background-size: cover;
-  background-attachment: fixed;
-}
-
-.gallery-wash {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 251 232 / 0.43) 60%, rgb(240 245 223 / 0.32));
-  pointer-events: none;
 }
 
 .gallery-content {
@@ -106,24 +92,8 @@ const filteredVideos = computed(() => videos.value)
   z-index: 1;
 }
 
-.gallery-intro-spacer {
-  height: 280px;
-}
-
-@media (max-width: 639px) {
-  .gallery-intro-spacer {
-    height: 250px;
-  }
-}
-
 .video-card video {
   background: #111;
 }
 
-@media (max-width: 767px) {
-  .georgia-gallery {
-    background-attachment: scroll;
-    background-position: center top;
-  }
-}
 </style>
