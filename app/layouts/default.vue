@@ -4,6 +4,10 @@
     <main class="flex-1">
       <slot />
     </main>
-    <AppFooter />
+    <AppFooter v-if="!route.meta.hideFooter" />
   </div>
 </template>
+
+<script setup lang="ts">
+const route = useRoute()
+</script>

@@ -197,6 +197,15 @@
         >
           {{ $t('forum.title') }}
         </a>
+
+        <NuxtLink
+          :to="localePath('/un-poquito-de-georgia')"
+          class="rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+          :class="solid ? 'text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900' : 'text-white hover:bg-white/10'"
+          active-class="!text-iberia"
+        >
+          {{ $t('georgiaPage.title') }}
+        </NuxtLink>
       </nav>
 
       <!-- Right side: auth + language + hamburger -->
@@ -474,6 +483,15 @@
           >
             {{ $t('forum.title') }}
           </a>
+
+          <NuxtLink
+            :to="localePath('/un-poquito-de-georgia')"
+            class="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50"
+            active-class="text-iberia bg-iberia/5"
+            @click="menuOpen = false"
+          >
+            {{ $t('georgiaPage.title') }}
+          </NuxtLink>
 
           <NuxtLink
             :to="localePath('/i')"

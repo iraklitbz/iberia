@@ -1,8 +1,8 @@
 <template>
   <footer class="bg-zinc-900 text-zinc-400">
 
-    <div class="container mx-auto px-4 py-14 lg:px-6">
-      <div class="grid gap-10 lg:grid-cols-4">
+    <div class="container mx-auto px-4 py-8 lg:px-6 lg:py-9">
+      <div class="grid gap-6 lg:grid-cols-4">
 
         <!-- Brand + social -->
         <div class="lg:col-span-1">
@@ -23,11 +23,11 @@
             />
           </NuxtLink>
 
-          <p class="mt-4 text-sm leading-relaxed text-zinc-500">
+          <p class="mt-3 text-sm leading-relaxed text-zinc-500">
             {{ $t('indexDescription') }}
           </p>
 
-          <div class="mt-6 flex items-center gap-3">
+          <div class="mt-4 flex items-center gap-3">
             <a
               href="https://www.facebook.com/CentroHispanoGeorgiano/"
               target="_blank"
@@ -55,10 +55,10 @@
 
         <!-- Sitemap -->
         <div>
-          <h4 class="mb-4 text-sm font-semibold tracking-wider text-zinc-200 uppercase">
+          <h4 class="mb-3 text-sm font-semibold tracking-wider text-zinc-200 uppercase">
             {{ $t('mapaweb') }}
           </h4>
-          <ul class="space-y-2.5">
+          <ul class="space-y-2">
             <li v-for="link in mainLinks" :key="link.to">
               <NuxtLink
                 :to="localePath(link.to)"
@@ -72,10 +72,10 @@
 
         <!-- News categories -->
         <div>
-          <h4 class="mb-4 text-sm font-semibold tracking-wider text-zinc-200 uppercase">
+          <h4 class="mb-3 text-sm font-semibold tracking-wider text-zinc-200 uppercase">
             {{ $t('news') }}
           </h4>
-          <ul class="space-y-2.5">
+          <ul class="space-y-2">
             <li v-for="cat in newsCategories" :key="cat.slug">
               <NuxtLink
                 :to="localePath({ name: 'category-slug', params: { slug: cat.slug } })"
@@ -89,10 +89,10 @@
 
         <!-- Contact info -->
         <div>
-          <h4 class="mb-4 text-sm font-semibold tracking-wider text-zinc-200 uppercase">
+          <h4 class="mb-3 text-sm font-semibold tracking-wider text-zinc-200 uppercase">
             {{ $t('contactus') }}
           </h4>
-          <ul class="space-y-3">
+          <ul class="space-y-2">
             <li>
               <a
                 href="mailto:asociacioniberia@gmail.com"
@@ -129,7 +129,7 @@
 
     <!-- Bottom bar -->
     <div class="border-t border-zinc-800">
-      <div class="container mx-auto flex flex-col items-center justify-between gap-3 px-4 py-5 text-xs sm:flex-row lg:px-6">
+      <div class="container mx-auto flex flex-col items-center justify-between gap-2 px-4 py-3 text-xs sm:flex-row lg:px-6">
         <p>© {{ new Date().getFullYear() }} iberiainfo.org. Todos los derechos reservados.</p>
         <div class="flex items-center gap-4">
           <NuxtLink :to="localePath('/politica-de-privacidad')" class="transition-colors hover:text-white">

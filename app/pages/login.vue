@@ -1,17 +1,11 @@
 <template>
-  <div class="login-scene relative isolate flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden px-4 py-12 sm:px-8">
-    <img
+  <div class="login-scene relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-8 sm:px-8 lg:py-12">
+    <video
       class="scene-art"
-      src="/images/login/madrid-watercolor-background.png"
-      alt=""
-      aria-hidden="true"
+      src="https://res.cloudinary.com/dj6draudd/video/upload/v1797862928/Iberia_Second_Video_Full_HD_8_60fb5c202c.mp4"
+      autoplay muted loop playsinline aria-hidden="true" tabindex="-1"
     />
-    <div class="scene-light" aria-hidden="true" />
-    <div class="cyclist-lane" aria-hidden="true">
-      <div class="cyclist-track">
-        <img class="cyclist-art" src="/images/login/summer-cyclist-v2.png" alt="" />
-      </div>
-    </div>
+    <div class="scene-shade" aria-hidden="true" />
     <div class="drifting-leaves" aria-hidden="true">
       <span class="leaf leaf-one" />
       <span class="leaf leaf-two" />
@@ -23,7 +17,8 @@
       <span class="leaf leaf-eight" />
     </div>
 
-    <div class="auth-card relative z-10 w-full max-w-sm p-6 sm:p-7">
+    <div class="login-layout relative z-10 w-full max-w-6xl">
+      <div class="auth-card w-full p-6 sm:p-8">
       <div class="mb-7 text-center">
         <NuxtLink :to="localePath('/')" class="mb-5 inline-flex items-center justify-center">
           <img
@@ -34,8 +29,8 @@
             class="size-9"
           />
         </NuxtLink>
-        <h1 class="font-display text-2xl font-bold text-[#173c25]">{{ $t('auth.loginTitle') }}</h1>
-        <p class="mt-2 text-sm text-[#426648]">{{ $t('auth.loginSubtitle') }}</p>
+        <h1 class="font-display text-2xl font-bold text-[#f7ead0]">{{ $t('auth.loginTitle') }}</h1>
+        <p class="mt-2 text-sm text-[#c5c6c4]">{{ $t('auth.loginSubtitle') }}</p>
       </div>
 
       <form class="space-y-4" @submit.prevent="handleLogin">
@@ -44,7 +39,7 @@
         </div>
 
         <div>
-          <label class="mb-1.5 block text-sm font-medium text-[#24462d]">{{ $t('auth.email') }}</label>
+            <label class="mb-1.5 block text-sm font-medium text-[#eee6d8]">{{ $t('auth.email') }}</label>
           <input
             v-model="form.email"
             type="email"
@@ -57,10 +52,10 @@
 
         <div>
           <div class="mb-1.5 flex items-center justify-between gap-4">
-            <label class="text-sm font-medium text-[#24462d]">{{ $t('auth.password') }}</label>
+            <label class="text-sm font-medium text-[#eee6d8]">{{ $t('auth.password') }}</label>
             <NuxtLink
               :to="localePath('/forgot-password')"
-              class="text-xs text-[#2f6f3f] hover:underline"
+              class="text-xs text-[#e2b85b] hover:underline"
             >
               {{ $t('auth.forgotPasswordLink') }}
             </NuxtLink>
@@ -78,7 +73,7 @@
         <button
           type="submit"
           :disabled="loading"
-          class="flex w-full items-center justify-center gap-2 rounded bg-[#2f6f3f] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#245a33] disabled:cursor-not-allowed disabled:opacity-60"
+          class="flex w-full items-center justify-center gap-2 rounded bg-[#bd8732] px-4 py-2.5 text-sm font-semibold text-[#171b22] transition-colors hover:bg-[#d09a42] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <svg v-if="loading" class="size-4 animate-spin" viewBox="0 0 24 24" fill="none">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
@@ -90,16 +85,16 @@
 
       <div class="relative my-5">
         <div class="absolute inset-0 flex items-center">
-          <div class="w-full border-t border-[#c9dfbd]" />
+          <div class="w-full border-t border-[#4e5661]" />
         </div>
         <div class="relative flex justify-center">
-          <span class="rounded bg-white/30 px-3 text-xs text-[#55735b]">{{ $t('auth.orContinueWith') }}</span>
+          <span class="rounded bg-[#202832] px-3 text-xs text-[#c5c6c4]">{{ $t('auth.orContinueWith') }}</span>
         </div>
       </div>
 
       <button
         type="button"
-        class="flex w-full items-center justify-center gap-3 rounded border border-[#c9dfbd] bg-white px-4 py-2.5 text-sm font-medium text-[#24462d] transition-colors hover:bg-[#f2faed]"
+        class="flex w-full items-center justify-center gap-3 rounded border border-[#c8b17d] bg-[#f7f3eb] px-4 py-2.5 text-sm font-medium text-[#27313c] transition-colors hover:bg-white"
         @click="connectWithProvider('google')"
       >
         <svg class="size-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -111,18 +106,19 @@
         {{ $t('auth.continueWithGoogle') }}
       </button>
 
-      <p class="mt-6 text-center text-sm text-[#426648]">
+      <p class="mt-6 text-center text-sm text-[#c5c6c4]">
         {{ $t('auth.noAccount') }}
-        <NuxtLink :to="localePath('/register')" class="font-medium text-[#2f6f3f] hover:underline">
+        <NuxtLink :to="localePath('/register')" class="font-medium text-[#e2b85b] hover:underline">
           {{ $t('auth.createAccount') }}
         </NuxtLink>
       </p>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({ layout: 'default', headerSolid: true })
+definePageMeta({ layout: 'default', headerSolid: true, hideFooter: true })
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -156,7 +152,12 @@ async function handleLogin() {
 
 <style scoped>
 .login-scene {
-  background: #f2dfbd;
+  background: #171815;
+}
+
+.login-layout {
+  display: flex;
+  justify-content: flex-end;
 }
 
 .scene-art {
@@ -166,51 +167,46 @@ async function handleLogin() {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
+  object-position: center top;
 }
 
-.scene-light {
+.scene-shade {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(circle at 54% 36%, rgb(255 248 222 / 0.34), transparent 38%),
-    linear-gradient(90deg, rgb(255 255 255 / 0.46), transparent 32%, transparent 68%, rgb(255 255 255 / 0.22)),
-    linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(232 202 154 / 0.16));
-  animation: light-breathe 7s ease-in-out infinite;
+  background: linear-gradient(90deg, rgb(15 20 17 / 0.12), rgb(15 20 17 / 0.28) 48%, rgb(15 20 17 / 0.5));
 }
 
 .auth-card {
   box-sizing: border-box;
-  border: 1px solid rgb(255 255 255 / 0.58);
-  border-right-color: rgb(255 255 255 / 0.34);
-  border-bottom-color: rgb(255 255 255 / 0.34);
-  border-radius: 16px;
-  background: rgb(255 255 255 / 0.62);
-  box-shadow: 0 24px 54px rgb(102 65 27 / 0.18);
-  backdrop-filter: blur(18px);
+  max-width: 430px;
+  border: 1px solid rgb(207 171 99 / 0.58);
+  border-radius: 18px;
+  background: rgb(22 29 39 / 0.92);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
+  backdrop-filter: blur(16px);
 }
 
 .login-input {
   box-sizing: border-box;
   width: 100%;
-  border: 1px solid #c9dfbd;
+  border: 1px solid #5c6670;
   border-radius: 4px;
-  background: #fff;
+  background: #f5f1e9;
   padding: 0.625rem 0.75rem;
-  color: #173c25;
+  color: #202a35;
   font-size: 0.875rem;
   outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .login-input::placeholder {
-  color: #789374;
+  color: #827d73;
 }
 
 .login-input:focus {
-  border-color: #2f6f3f;
-  box-shadow: 0 0 0 3px rgb(47 111 63 / 0.13);
+  border-color: #c99a45;
+  box-shadow: 0 0 0 3px rgb(201 154 69 / 0.2);
 }
 
 .drifting-leaves {
@@ -219,31 +215,6 @@ async function handleLogin() {
   z-index: 20;
   overflow: hidden;
   pointer-events: none;
-}
-
-.cyclist-lane {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.cyclist-track {
-  position: absolute;
-  bottom: clamp(-2.5rem, -3vh, -0.5rem);
-  left: 0;
-  width: clamp(22rem, 42vw, 36rem);
-  animation: cyclist-route 15s linear infinite;
-  will-change: transform;
-}
-
-.cyclist-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  animation: cyclist-bob 1.35s ease-in-out infinite;
-  will-change: transform;
 }
 
 .leaf {
@@ -283,58 +254,25 @@ async function handleLogin() {
   }
 }
 
-@keyframes cyclist-route {
-  0% {
-    transform: translateX(calc(-100% - 3vw)) scaleX(1);
-  }
-  100% {
-    transform: translateX(calc(100vw + 3vw)) scaleX(1);
-  }
-}
-
-@keyframes cyclist-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-0.12rem);
-  }
-}
-
-@keyframes light-breathe {
-  50% {
-    opacity: 0.76;
-  }
-}
-
 @media (max-width: 639px) {
   .login-scene {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding: 1rem;
   }
 
-  .scene-art {
-    object-position: center center;
+  .auth-card {
+    padding: 1.5rem;
   }
+}
 
-  .scene-light {
-    background:
-      linear-gradient(90deg, rgb(255 255 255 / 0.5), transparent 82%),
-      linear-gradient(0deg, rgb(232 202 154 / 0.18), transparent 76%);
-  }
-
-  .cyclist-track {
-    bottom: -0.75rem;
-    width: clamp(18rem, 78vw, 25rem);
+@media (min-width: 640px) and (max-width: 1023px) {
+  .login-layout {
+    justify-content: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-light,
   .leaf,
-  .cyclist-track,
-  .cyclist-art {
+  .scene-art {
     animation: none;
   }
 
@@ -342,9 +280,5 @@ async function handleLogin() {
     display: none;
   }
 
-  .cyclist-track {
-    left: 3vw;
-    transform: none;
-  }
 }
 </style>
