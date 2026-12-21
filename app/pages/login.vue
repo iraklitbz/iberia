@@ -6,17 +6,6 @@
       autoplay muted loop playsinline aria-hidden="true" tabindex="-1"
     />
     <div class="scene-shade" aria-hidden="true" />
-    <div class="drifting-leaves" aria-hidden="true">
-      <span class="leaf leaf-one" />
-      <span class="leaf leaf-two" />
-      <span class="leaf leaf-three" />
-      <span class="leaf leaf-four" />
-      <span class="leaf leaf-five" />
-      <span class="leaf leaf-six" />
-      <span class="leaf leaf-seven" />
-      <span class="leaf leaf-eight" />
-    </div>
-
     <div class="login-layout relative z-10 w-full max-w-6xl">
       <div class="auth-card w-full p-6 sm:p-8">
       <div class="mb-7 text-center">
@@ -209,51 +198,6 @@ async function handleLogin() {
   box-shadow: 0 0 0 3px rgb(201 154 69 / 0.2);
 }
 
-.drifting-leaves {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.leaf {
-  position: absolute;
-  top: -7%;
-  width: clamp(0.55rem, 1vw, 0.85rem);
-  height: clamp(0.85rem, 1.5vw, 1.2rem);
-  border-radius: 90% 0 90% 0;
-  background: #fff7b2;
-  filter: drop-shadow(0 2px 1px rgb(44 83 34 / 0.18));
-  animation: leaf-fall linear infinite;
-}
-
-.leaf-one { left: 9%; animation-duration: 11s; animation-delay: -3s; }
-.leaf-two { left: 23%; background: #ffffff; animation-duration: 13s; animation-delay: -9s; }
-.leaf-three { left: 39%; background: #fff0a1; animation-duration: 12s; animation-delay: -6s; }
-.leaf-four { left: 52%; background: #f6d66a; animation-duration: 10s; animation-delay: -2s; }
-.leaf-five { left: 65%; background: #ffffff; animation-duration: 14s; animation-delay: -11s; }
-.leaf-six { left: 75%; background: #fff7b2; animation-duration: 12.5s; animation-delay: -5s; }
-.leaf-seven { left: 87%; background: #f6d66a; animation-duration: 10.5s; animation-delay: -8s; }
-.leaf-eight { left: 95%; background: #ffffff; animation-duration: 13.5s; animation-delay: -4s; }
-
-@keyframes leaf-fall {
-  0% {
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.95;
-  }
-  44% {
-    transform: translate3d(2.4rem, 44vh, 0) rotate(180deg);
-  }
-  100% {
-    transform: translate3d(-1.6rem, 110vh, 0) rotate(410deg);
-    opacity: 0;
-  }
-}
-
 @media (max-width: 639px) {
   .login-scene {
     padding: 1rem;
@@ -271,14 +215,8 @@ async function handleLogin() {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leaf,
   .scene-art {
     animation: none;
   }
-
-  .leaf {
-    display: none;
-  }
-
 }
 </style>
