@@ -1,7 +1,7 @@
 <template>
   <header
     class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
-    :class="solid ? 'bg-white/95 shadow-sm' : 'border-b border-white/8 bg-zinc-900/30 backdrop-blur-xl'"
+    :class="solid ? 'bg-white/95 shadow-sm backdrop-blur-sm' : 'border-b border-white/8 bg-zinc-900/30 backdrop-blur-xl'"
   >
     <div class="container mx-auto flex h-16 items-center justify-between px-4 lg:px-6">
 
