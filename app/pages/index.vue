@@ -181,6 +181,8 @@
 <script setup lang="ts">
 import { getHomePosts } from '~/composables/useStrapi'
 
+definePageMeta({ pageTransition: false })
+
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 
