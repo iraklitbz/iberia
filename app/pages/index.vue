@@ -6,7 +6,7 @@
       <div
         aria-hidden="true"
         class="absolute inset-0 bg-cover bg-center lg:left-auto lg:w-auto lg:bg-contain lg:bg-right lg:bg-no-repeat"
-        style="background-image: url('https://res.cloudinary.com/dj6draudd/image/upload/f_jpg/v1779913280/Chat_GPT_Image_May_27_2026_10_20_35_PM_6fd50b7f7e.png')"
+        style="background-image: url('/images/home-hero.jpg')"
       />
       <div class="absolute inset-0 bg-[linear-gradient(to_right,white_0%,white_58%,rgba(255,255,255,0.9)_70%,rgba(255,255,255,0.52)_83%,transparent_100%)] lg:bg-[linear-gradient(to_right,white_0%,white_31%,rgba(255,255,255,0.9)_41%,rgba(255,255,255,0.56)_54%,rgba(255,255,255,0.2)_67%,transparent_80%)]" />
       <!-- Decorative blobs — amarillo (España), más sutiles -->
