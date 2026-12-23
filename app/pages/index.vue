@@ -4,7 +4,7 @@
     <!-- Hero -->
     <section class="relative overflow-hidden bg-white pb-16 pt-28 lg:min-h-[600px] lg:pb-20 lg:pt-32">
       <img
-        src="https://res.cloudinary.com/dj6draudd/image/upload/v1779913280/Chat_GPT_Image_May_27_2026_10_20_35_PM_6fd50b7f7e.png"
+        src="https://res.cloudinary.com/dj6draudd/image/upload/f_jpg/v1779913280/Chat_GPT_Image_May_27_2026_10_20_35_PM_6fd50b7f7e.png"
         alt=""
         aria-hidden="true"
         class="absolute inset-0 h-full w-full object-cover object-center lg:left-auto lg:w-auto lg:max-w-none lg:object-contain lg:object-right"
