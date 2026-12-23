@@ -2,13 +2,13 @@
   <div>
 
     <!-- Hero -->
-    <section class="relative overflow-visible bg-white pb-16 pt-28 lg:min-h-[600px] lg:overflow-hidden lg:pb-20 lg:pt-32">
+    <section class="home-hero relative overflow-visible bg-white pb-16 pt-28 lg:min-h-[600px] lg:overflow-hidden lg:pb-20 lg:pt-32">
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-cover bg-center lg:bg-contain lg:bg-right lg:bg-no-repeat"
+        class="home-hero__art pointer-events-none absolute inset-0 bg-cover bg-center lg:bg-contain lg:bg-right lg:bg-no-repeat"
         style="background-image: url('/images/home-hero.jpg')"
       />
-      <div class="absolute inset-0 bg-[linear-gradient(to_right,white_0%,white_58%,rgba(255,255,255,0.9)_70%,rgba(255,255,255,0.52)_83%,transparent_100%)] lg:bg-[linear-gradient(to_right,white_0%,white_31%,rgba(255,255,255,0.9)_41%,rgba(255,255,255,0.56)_54%,rgba(255,255,255,0.2)_67%,transparent_80%)]" />
+      <div aria-hidden="true" class="home-hero__art pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,white_0%,white_58%,rgba(255,255,255,0.9)_70%,rgba(255,255,255,0.52)_83%,transparent_100%)] lg:bg-[linear-gradient(to_right,white_0%,white_31%,rgba(255,255,255,0.9)_41%,rgba(255,255,255,0.56)_54%,rgba(255,255,255,0.2)_67%,transparent_80%)]" />
       <!-- Decorative blobs — amarillo (España), más sutiles -->
       <div class="absolute top-1/2 -right-24 size-72 -translate-y-1/2 rounded-full bg-yellow-400/8 blur-3xl lg:block hidden" />
       <div class="absolute -top-10 left-1/3 size-56 rounded-full bg-yellow-300/6 blur-3xl lg:block hidden" />
@@ -251,3 +251,16 @@ const partners = [
   { src: 'https://res.cloudinary.com/dj6draudd/image/upload/v1771671528/cyleon_829a9a9b86.png', alt: 'Cyleon' },
 ]
 </script>
+
+<style scoped>
+/* Keep iOS Safari's first paint of the hero art in its own stable layer. */
+@supports (-webkit-touch-callout: none) {
+  .home-hero,
+  .home-hero__art {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+}
+</style>
