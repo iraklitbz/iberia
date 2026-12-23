@@ -398,7 +398,7 @@
           </template>
         </ClientOnly>
 
-        <AppLanguage class="hidden sm:flex" :dark="!solid" />
+        <AppLanguage :dark="!solid" />
 
         <button
           class="flex size-9 items-center justify-center rounded-lg transition-colors lg:hidden"
