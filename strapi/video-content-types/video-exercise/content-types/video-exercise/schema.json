@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "video_exercises",
+  "info": {
+    "singularName": "video-exercise",
+    "pluralName": "video-exercises",
+    "displayName": "Video Learning Exercise",
+    "description": "A video and its Spanish to Georgian vocabulary matching exercise."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "videoId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "videoUrl": {
+      "type": "string",
+      "required": true
+    },
+    "exerciseTitle": {
+      "type": "string"
+    },
+    "words": {
+      "type": "json",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "default": 0
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

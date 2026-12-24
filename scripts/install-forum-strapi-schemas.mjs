@@ -9,7 +9,10 @@ if (!targetRoot) {
 }
 
 const backendRoot = resolve(targetRoot)
-const sourceRoot = resolve(process.cwd(), 'strapi/forum-content-types')
+const sourceRoots = [
+  resolve(process.cwd(), 'strapi/forum-content-types'),
+  resolve(process.cwd(), 'strapi/video-content-types'),
+]
 
 if (!existsSync(backendRoot)) {
   console.error(`Strapi backend path does not exist: ${backendRoot}`)
@@ -38,13 +41,17 @@ function copyDirectory(sourceDir, targetDir) {
   }
 }
 
-for (const apiName of readdirSync(sourceRoot)) {
-  const source = join(sourceRoot, apiName)
-  if (!statSync(source).isDirectory()) continue
+for (const sourceRoot of sourceRoots) {
+  if (!existsSync(sourceRoot)) continue
 
-  const target = join(backendRoot, 'src/api', basename(apiName))
-  mkdirSync(target, { recursive: true })
-  copyDirectory(source, target)
+  for (const apiName of readdirSync(sourceRoot)) {
+    const source = join(sourceRoot, apiName)
+    if (!statSync(source).isDirectory()) continue
+
+    const target = join(backendRoot, 'src/api', basename(apiName))
+    mkdirSync(target, { recursive: true })
+    copyDirectory(source, target)
+  }
 }
 
 console.log('Done. Commit/deploy these files and restart Strapi.')
